@@ -80,3 +80,14 @@
 ;;
 ;; You can also try 'gd' (or 'C-c c d') to jump to their definition and see how
 ;; they are implemented.
+
+(after! org-pomodoro
+  (setq org-pomodoro-length 25
+        org-pomodoro-short-break-length 5
+        org-pomodoro-long-break-length 15))
+(map! :after org
+      :localleader
+      :map org-mode-map
+      (:prefix ("c" . "clock")
+       :desc "Start pomodoro" "p" #'org-pomodoro
+       :desc "Kill pomodoro"  "P" #'org-pomodoro-kill))
